@@ -19,7 +19,7 @@
 
 ```mermaid
 flowchart LR
-    A["취침 시작<br/>Start 버튼"] --> B["앱: 입력값 계산<br/>취침·기상 시각, 수면 시간"]
+    A["취침 시작<br/>Start 버튼"] --> B["앱: 입력값 계산<br/>취침·기상 시각<br/>수면 시간"]
     B --> C["FastAPI 서버<br/>강도 예측 요청"]
     C --> D{"개인 모델이<br/>있는가"}
     D -->|없음| E["공통 모델<br/>LightGBM"]
@@ -27,8 +27,8 @@ flowchart LR
     E --> G["알람 강도"]
     F --> G
     G --> H["Firestore에<br/>수면 기록 저장"]
-    G --> I["앱: 강도에 맞는<br/>볼륨·알람음으로 울림"]
-    H -.->|"기록 30건마다"| J["개인 모델<br/>transfer learning"]
+    G --> I["앱: 강도에 맞는<br/>볼륨·알람음"]
+    H -.->|"기록 30건마다"| J["개인 모델<br/>transfer<br/>learning"]
 ```
 
 <br>
